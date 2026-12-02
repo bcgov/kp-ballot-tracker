@@ -307,7 +307,19 @@ namespace Ballots
               }
               else
               {
-                stringBuilder.Append("<td><input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View proof\"/></td>");
+                stringBuilder.Append("<td>");
+                if (row["proofViewDT"] != DBNull.Value)
+                {
+                  stringBuilder.Append("<span class=\"timestamp\" title=\"");
+                  stringBuilder.Append("Ballot Proof viewed by " + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + " on " + row["proofViewDT"]);
+                  stringBuilder.Append("\">");
+                }
+                stringBuilder.Append("<input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View proof\"/>");
+                if (row["proofViewDT"] != DBNull.Value)
+                {
+                  stringBuilder.Append("</span>");
+                }
+                stringBuilder.Append("</td>");
               }
             }
           }
@@ -651,6 +663,27 @@ namespace Ballots
         catch
         {
           Console.Write("Error sending email");
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    [WebMethod]
+    public static bool ViewProof(string ed, string userid)
+    {
+      if (CheckSession())
+      {
+        string SQLString = "UPDATE ED_Ballot_Track SET proofViewDT=GETDATE(), proofViewUser='" + userid + "' WHERE ed='" + ed + "' AND archive <> 1";
+
+        try
+        {
+          BallotTracker.setDatabaseRecords(SQLString);
+        }
+        catch
+        {
+          Console.Write("Error writing to database");
           return false;
         }
       }

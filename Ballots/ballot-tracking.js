@@ -2,7 +2,7 @@
 $("document").ready(function() {
         $(".table").hide();
         
-        if (document.getElementById('userType').value == "DVS") {
+        if (document.getElementById('userType').value == "DVS" || document.getElementById('userType').value == "RFO" || document.getElementById('userType').value == "DEO") {
           document.cookie = "all-tab";
         }
 
@@ -136,6 +136,7 @@ $(function() {
     event.preventDefault();
     proofDialog.showModal();
     document.getElementById('currED').value = value.target.name.substring(0, 3);
+    viewProof(document.getElementById('currED').value, document.getElementById("userid").value);
     document.getElementById('proof-iframe').src = "FileHandler.ashx?uploadType=view&ed=" + value.target.name.substring(0, 3) + "&region=" + value.target.id.replace(value.target.name.substring(0, 3) + '-ballot-proof-', "") + "&userid=" + document.getElementById("userid").value;
   });
 
@@ -179,7 +180,7 @@ $(function () {
   $(".btn-ballot").click(function (value) {
     event.preventDefault();
     viewBallotDialog.showModal();
-    document.getElementById('viewBallotED').value = value.target.name.substring(0, 3);
+    document.getElementById('viewBallotED').value = value.target.name.substring(0, 3);    
     document.getElementById('view-ballot-iframe').src = "FileHandler.ashx?uploadType=view&ed=" + value.target.name.substring(0, 3) + "&region=" + value.target.id.replace(value.target.name.substring(0, 3) + '-ballot-approved-', "") + "&userid=" + document.getElementById("userid").value;
   });
 
@@ -251,6 +252,21 @@ function rejectProof(ed, userid) {
     dataType: "json",
     success: function (data) {
       refreshPage();
+    },
+    failure: function (response) {
+      // alert(response.d);
+    }
+  });
+};
+
+function viewProof(ed, userid) {
+  $.ajax({
+    type: "POST",
+    url: "ballot-tracker.aspx/ViewProof",
+    data: "{ed :'" + ed + "' , userid:'" + userid + "'}",
+    contentType: "application/json; charset=utf-8",
+    dataType: "json",
+    success: function (data) {
     },
     failure: function (response) {
       // alert(response.d);
