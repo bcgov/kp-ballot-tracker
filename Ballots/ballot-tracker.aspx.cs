@@ -8,6 +8,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Net.Mail;
 using System.Reflection;
@@ -171,11 +172,15 @@ namespace Ballots
         {
           if (row["xlsUpDT"] != DBNull.Value)
           {
-            stringBuilder.Append("<td><span class=\"timestamp\" title=\"");
-            stringBuilder.Append(row["xlsUpDT"]);
-            stringBuilder.Append("\"><i class=\"fa fa-clock-o\"></i></span><span class=\"userstamp\" title=\"");
+            stringBuilder.Append("<td style='width:145px'>");
+            stringBuilder.Append("<div class=\"hoverable\">");
+            stringBuilder.Append("<span class=\"timestamp\"><i class=\"fa fa-clock-o\"></i></span>");
+            stringBuilder.Append("<span class=\"userstamp\"><i class=\"fa fa-user\"></i></span>");
+            stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+            stringBuilder.Append(Convert.ToDateTime(row["xlsUpDT"]).ToString("yyyy-MM-dd HH:mm"));
+            stringBuilder.Append("<br/>");
             stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["xlsUpUser"])));
-            stringBuilder.Append("\"><i class=\"fa fa-user\"></i></span>");
+            stringBuilder.Append("</span></div>");
             if (GetUserType() == "EBC" || GetUserType() == "QP")
             {
               if (tabID != 7 && tabID != 4)
@@ -218,11 +223,15 @@ namespace Ballots
           }
           else if (row["proofUploadDT"] != DBNull.Value && row["ballotRejectDT"] == DBNull.Value)
           {
-            stringBuilder.Append("<td><span class=\"timestamp\" title=\"");
-            stringBuilder.Append(row["proofUploadDT"]);
-            stringBuilder.Append("\"><i class=\"fa fa-clock-o\"></i></span><span class=\"userstamp\" title=\"");
+            stringBuilder.Append("<td>");
+            stringBuilder.Append("<div class=\"hoverable\">");
+            stringBuilder.Append("<span class=\"timestamp\"><i class=\"fa fa-clock-o\"></i></span>");
+            stringBuilder.Append("<span class=\"userstamp\"><i class=\"fa fa-user\"></i></span>");
+            stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+            stringBuilder.Append(Convert.ToDateTime(row["proofUploadDT"]).ToString("yyyy-MM-dd HH:mm"));
+            stringBuilder.Append("<br/>");
             stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["proofUploadUser"])));
-            stringBuilder.Append("\"><i class=\"fa fa-user\"></i></span></td>");
+            stringBuilder.Append("</span></div></td>");
           }
           else
           {
@@ -248,11 +257,15 @@ namespace Ballots
           }
           else if (row["mailBallotUploadDT"] != DBNull.Value && row["mailBallotRejectDT"] == DBNull.Value)
           {
-            stringBuilder.Append("<td><span class=\"timestamp\" title=\"");
-            stringBuilder.Append(row["mailBallotUploadDT"]);
-            stringBuilder.Append("\"><i class=\"fa fa-clock-o\"></i></span><span class=\"userstamp\" title=\"");
+            stringBuilder.Append("<td>");
+            stringBuilder.Append("<div class=\"hoverable\">");
+            stringBuilder.Append("<span class=\"timestamp\"><i class=\"fa fa-clock-o\"></i></span>");
+            stringBuilder.Append("<span class=\"userstamp\"><i class=\"fa fa-user\"></i></span>");
+            stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+            stringBuilder.Append(Convert.ToDateTime(row["mailBallotUploadDT"]).ToString("yyyy-MM-dd HH:mm"));
+            stringBuilder.Append("<br/>");
             stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["mailBallotUploadUser"])));
-            stringBuilder.Append("\"><i class=\"fa fa-user\"></i></span></td>");
+            stringBuilder.Append("</span></div></td>");
           }
           else
           {
@@ -275,12 +288,13 @@ namespace Ballots
               {
                 stringBuilder.Append("<td><input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View Proof\"/><br>");
               }
-              stringBuilder.Append("<span class=\"qty-match-yes\" title=\"");
-              stringBuilder.Append(row["ballotApproveDT"]);
-              stringBuilder.Append(" ");
+              stringBuilder.Append("<div class=\"hoverable\">");
+              stringBuilder.Append("<span class=\"qty-match-yes\">Approved</span>");
+              stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+              stringBuilder.Append(Convert.ToDateTime(row["ballotApproveDT"]).ToString("yyyy-MM-dd HH:mm"));
+              stringBuilder.Append("<br/>");
               stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["ballotApproveUser"])));
-              stringBuilder.Append("\">Approved");
-              stringBuilder.Append("</span></td>");
+               stringBuilder.Append("</span></div></td>");
             }
             else if (row["ballotRejectDT"] != DBNull.Value)
             {
@@ -292,32 +306,41 @@ namespace Ballots
               {
                 stringBuilder.Append("<td><input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View proof\"/><br>");
               }
-              stringBuilder.Append("<span class=\"qty-match-no\" title=\"");
-              stringBuilder.Append(row["ballotRejectDT"]);
-              stringBuilder.Append(" ");
+              stringBuilder.Append("<div class=\"hoverable\">");
+              stringBuilder.Append("<span class=\"qty-match-no\">Not Approved</span>");
+              stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+              stringBuilder.Append(Convert.ToDateTime(row["ballotRejectDT"]).ToString("yyyy-MM-dd HH:mm"));
+              stringBuilder.Append("<br/>");
               stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["ballotRejectUser"])));
-              stringBuilder.Append("\">Not Approved");
-              stringBuilder.Append("</span></td>");
+              stringBuilder.Append("</span></div></td>");
             }
             else
             {
               if (tabID == 7 || tabID == 2)
               {
-                stringBuilder.Append("<td><input type=\"button\" style='width:110px' class=\"btnDashboardDisabled\" value=\"View proof\"/><br>");
+                stringBuilder.Append("<td>");
+                if (row["proofViewDT"] != DBNull.Value)
+                {
+                  stringBuilder.Append("<div class=\"hoverable\">");
+                }
+                stringBuilder.Append("<input type=\"button\" style='width:110px' class=\"btnDashboardDisabled\" value=\"View proof\"/><br>");
+                if (row["proofViewDT"] != DBNull.Value)
+                {
+                  stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
+                }
+                stringBuilder.Append("</td>");
               }
               else
               {
                 stringBuilder.Append("<td>");
                 if (row["proofViewDT"] != DBNull.Value)
                 {
-                  stringBuilder.Append("<span class=\"timestamp\" title=\"");
-                  stringBuilder.Append("Ballot Proof viewed by " + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + " on " + row["proofViewDT"]);
-                  stringBuilder.Append("\">");
+                  stringBuilder.Append("<div class=\"hoverable\">");
                 }
                 stringBuilder.Append("<input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View proof\"/>");
                 if (row["proofViewDT"] != DBNull.Value)
                 {
-                  stringBuilder.Append("</span>");
+                  stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
                 }
                 stringBuilder.Append("</td>");
               }
@@ -344,12 +367,12 @@ namespace Ballots
               {
                 stringBuilder.Append("<td><input type=\"button\" style='width:135px' class=\"btnDashboard btn-mail-ballot\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["MailBallotFileName"] + "\" id=\"" + row["ed"] + "-mail-ballot\" value=\"View VBM Ballot\"/><br>");
               }
-              stringBuilder.Append("<span class=\"qty-match-yes\" title=\"");
-              stringBuilder.Append(row["mailBallotApproveDT"]);
-              stringBuilder.Append(" ");
+              stringBuilder.Append("<div class=\"hoverable\"><span class=\"qty-match-yes\">Approved</span>");
+              stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+              stringBuilder.Append(Convert.ToDateTime(row["mailBallotApproveDT"]).ToString("yyyy-MM-dd HH:mm"));
+              stringBuilder.Append("<br/>");
               stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["mailBallotApproveUser"])));
-              stringBuilder.Append("\">Approved");
-              stringBuilder.Append("</span></td>");
+              stringBuilder.Append("</span></div></td>");
             }
             else if (row["mailBallotRejectDT"] != DBNull.Value)
             {
@@ -361,12 +384,13 @@ namespace Ballots
               {
                 stringBuilder.Append("<td><input type=\"button\" style='width:135px' class=\"btnDashboard btn-mail-ballot\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["MailBallotFileName"] + "\" id=\"" + row["ed"] + "-mail-ballot\" value=\"View VBM Ballot\"/><br>");
               }
-              stringBuilder.Append("<span class=\"qty-match-no\" title=\"");
-              stringBuilder.Append(row["mailBallotRejectDT"]);
-              stringBuilder.Append(" ");
+              stringBuilder.Append("<div class=\"hoverable\">");
+              stringBuilder.Append("<span class=\"qty-match-no\">Not Approved</span>");
+              stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+              stringBuilder.Append(Convert.ToDateTime(row["mailBallotRejectDT"]).ToString("yyyy-MM-dd HH:mm"));
+              stringBuilder.Append("<br/>");
               stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["mailBallotRejectUser"])));
-              stringBuilder.Append("\">Not Approved");
-              stringBuilder.Append("</span></td>");
+              stringBuilder.Append("</span></div></td>");
             }
             else
             {
@@ -394,12 +418,13 @@ namespace Ballots
             if (row["hardCopyApproveDT"] != DBNull.Value)
             {
               stringBuilder.Append("<td>");
-              stringBuilder.Append("<span class=\"qty-match-yes\" title=\"");
-              stringBuilder.Append(row["hardCopyApproveDT"]);
-              stringBuilder.Append(" ");
+              stringBuilder.Append("<div class=\"hoverable\">");
+              stringBuilder.Append("<span class=\"qty-match-yes\">Approved</span>");
+              stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>");
+              stringBuilder.Append(Convert.ToDateTime(row["hardCopyApproveDT"]).ToString("yyyy-MM-dd HH:mm"));
+              stringBuilder.Append("<br/>");
               stringBuilder.Append(BallotTracker.getUserName(Convert.ToString(row["hardCopyApproveUser"])));
-              stringBuilder.Append("\">Approved");
-              stringBuilder.Append("</span></td>");
+              stringBuilder.Append("</span></div></td>");
             }
             else
             {

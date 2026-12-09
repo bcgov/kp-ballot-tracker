@@ -879,3 +879,19 @@ textarea#proof-textbox {
     }
     
 }
+
+.hoverable {
+    position: relative;
+}
+
+.hoverable > .hoverable_tooltip {
+    display: none;
+}
+
+.hoverable:hover > .hoverable_tooltip {
+    display: inline;
+    position: absolute;
+    top: 1em;
+    left: 1em;
+    border: 1px solid black;
+}
