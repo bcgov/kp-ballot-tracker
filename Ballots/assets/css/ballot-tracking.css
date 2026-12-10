@@ -888,10 +888,23 @@ textarea#proof-textbox {
     display: none;
 }
 
+.hoverable > .hoverable_tooltip_button {
+    display: none;
+}
+
 .hoverable:hover > .hoverable_tooltip {
     display: inline;
     position: absolute;
-    top: 1em;
+    top: 2em;
     left: 1em;
     border: 1px solid black;
+}
+
+.hoverable:hover > .hoverable_tooltip_button {
+    display: inline;
+    position: absolute;
+    top: 3.5em;
+    left: 1em;
+    border: 1px solid black;
+    z-index: 100;
 }

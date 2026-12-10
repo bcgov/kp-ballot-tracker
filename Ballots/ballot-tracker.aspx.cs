@@ -326,7 +326,7 @@ namespace Ballots
                 stringBuilder.Append("<input type=\"button\" style='width:110px' class=\"btnDashboardDisabled\" value=\"View proof\"/><br>");
                 if (row["proofViewDT"] != DBNull.Value)
                 {
-                  stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
+                  stringBuilder.Append("<span class=\"hoverable_tooltip_button\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
                 }
                 stringBuilder.Append("</td>");
               }
@@ -340,7 +340,7 @@ namespace Ballots
                 stringBuilder.Append("<input type=\"button\" style='width:110px' class=\"btnDashboard btn-proof\" name=\"" + row["ed"] + ConfigurationManager.AppSettings["BallotFileName"] + "\" id=\"" + row["ed"] + "-ballot-proof-" + row["region"] + "\" value=\"View proof\"/>");
                 if (row["proofViewDT"] != DBNull.Value)
                 {
-                  stringBuilder.Append("<span class=\"hoverable_tooltip\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
+                  stringBuilder.Append("<span class=\"hoverable_tooltip_button\" popover>Ballot Proof viewed<br/>" + Convert.ToDateTime(row["proofViewDT"]).ToString("yyyy-MM-dd HH:mm") + "<br/>" + BallotTracker.getUserName(Convert.ToString(row["proofViewUser"])) + "</span></div>");
                 }
                 stringBuilder.Append("</td>");
               }
