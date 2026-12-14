@@ -257,7 +257,7 @@ namespace Ballots
           }
           else if (row["mailBallotUploadDT"] != DBNull.Value && row["mailBallotRejectDT"] == DBNull.Value)
           {
-            stringBuilder.Append("<td>");
+            stringBuilder.Append("<td style=\"width:140px\">");
             stringBuilder.Append("<div class=\"hoverable\">");
             stringBuilder.Append("<span class=\"timestamp\"><i class=\"fa fa-clock-o\"></i></span>");
             stringBuilder.Append("<span class=\"userstamp\"><i class=\"fa fa-user\"></i></span>");
