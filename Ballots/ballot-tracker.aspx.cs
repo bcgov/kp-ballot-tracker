@@ -795,7 +795,7 @@ namespace Ballots
     {
       if (CheckSession())
       {
-        string SQLString = "UPDATE ED_Ballot_Track SET xlsUpDT=NULL, xlsUpUser=NULL, xlsPath=NULL, proofPath=NULL, ballotPath=NULL, ballotApproveDT=NULL, ballotApproveUser=NULL, proofUploadDT=NULL, proofUploadUser=NULL, hardCopyApproveDT=NULL, hardCopyApproveUser=NULL, ballotRejectDT=NULL, ballotRejectUser=NULL WHERE ed='" + ed + "' AND archive <> 1";
+        string SQLString = "UPDATE ED_Ballot_Track SET xlsUpDT=NULL, xlsUpUser=NULL, xlsPath=NULL, proofPath=NULL, ballotPath=NULL, ballotApproveDT=NULL, ballotApproveUser=NULL, proofUploadDT=NULL, proofUploadUser=NULL, hardCopyApproveDT=NULL, hardCopyApproveUser=NULL, ballotRejectDT=NULL, ballotRejectUser=NULL,mailBallotPath=NULL,mailBallotUploadDT=NULL,mailBallotUploadUser=NULL,mailBallotApproveDT=NULL,mailBallotApproveUser=NULL,mailBallotRejectDT=NULL,mailBallotRejectUser=NULL,proofViewDT=NULL,proofViewUser=NULL WHERE ed='" + ed + "' AND archive <> 1";
 
         try
         {
